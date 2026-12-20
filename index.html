@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProjectTrack | Meus projetos</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<header><strong>◩ ProjectTrack</strong><button id="new">＋ Novo projeto</button></header>
+<main>
+  <p class="label">VISÃO GERAL</p>
+  <h1>Meus projetos</h1>
+  <section id="stats">
+    <div>Total de projetos<b id="total">–</b></div>
+    <div>Concluídos<b id="done">–</b></div>
+    <div>Em atraso<b id="late">–</b></div>
+  </section>
+  <nav>
+    <input id="search" type="search" placeholder="Buscar projeto" aria-label="Buscar projeto">
+    <select id="filter" aria-label="Filtrar por situação"><option value="">Todos os status</option></select>
+    <button id="focus" aria-pressed="false" title="Até três pendências por prioridade e prazo">◎ Top 3 prioridades</button>
+    <button id="reload">Atualizar</button>
+  </nav>
+  <p id="notice" role="status"></p>
+  <section id="cards"></section>
+</main>
+<dialog>
+  <form>
+    <h2>Novo projeto</h2>
+    <label>Projeto<input name="title" required maxlength="100" pattern=".*\S.*"></label>
+    <label>Prazo<input type="date" name="deadline" required max="9999-12-31"></label>
+    <label>Prioridade<select name="priority"><option>Alta</option><option selected>Média</option><option>Baixa</option></select></label>
+    <label>Situação<select name="status"><option>Planejado</option><option>Em andamento</option><option>Concluído</option></select></label>
+    <p role="alert"></p>
+    <button type="button" id="cancel">Cancelar</button>
+    <button id="save">Salvar</button>
+  </form>
+</dialog>
+<template>
+  <article>
+    <small></small>
+    <h2></h2>
+    <time></time>
+    <footer><button>Editar</button><button class="delete">Excluir</button></footer>
+  </article>
+</template>
+</html>
